@@ -1,0 +1,145 @@
+/* style.css - Alizaa Pro Post App */
+
+/* Base */
+.aliza-body {
+  background: #f4f6f9;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* Dark mode */
+.aliza-dark {
+  background: #0f1720;
+  color: #e6eef8;
+}
+
+/* Navbar tweaks */
+.aliza-navbar .navbar-brand { font-weight: 700; letter-spacing: .3px; }
+
+/* Form card */
+.aliza-form-card {
+  border-radius: 12px;
+  background-color: #e8d7ff;
+}
+
+/* Drop area */
+.aliza-drop-area {
+  border: 2px dashed rgba(0,0,0,0.08);
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.aliza-drop-area.dragover {
+  border-color: #3b82f6;
+  transform: translateY(-3px);
+}
+.aliza-dark .aliza-drop-area { background: #0b1220; border-color: rgba(255,255,255,0.08); color: #cfe3ff; }
+
+/* Posts area */
+.aliza-posts-area { display: flex; flex-direction: column; gap: 18px; }
+
+/* Post card */
+.aliza-post-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 22px;
+  min-height: 160px;
+  color: white;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 30px rgba(10,15,30,0.08);
+  transition: transform .25s ease, box-shadow .25s ease, opacity .5s ease;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* animation: fade-in-up */
+.aliza-post-card.aliza-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* overlay */
+.aliza-card-overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.45) 100%);
+  position: absolute; left:0; right:0; top:0; bottom:0; z-index:0;
+}
+
+/* content */
+.aliza-post-content { 
+    position: relative; z-index:1; 
+}
+.aliza-post-title { 
+    font-size: 20px; font-weight:700; margin-bottom:6px; text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+ }
+.aliza-post-text { 
+    font-size: 15px; line-height:1.4; margin-bottom:12px; text-shadow: 0 2px 6px rgba(0,0,0,0.35); 
+}
+.aliza-meta { 
+    font-size: 12px; opacity: .9; 
+}
+
+/* actions */
+.aliza-actions {
+     position: absolute; 
+     right: 14px; 
+     top: 14px; 
+     z-index:2; 
+    }
+.aliza-actions .btn { 
+    margin-left:6px; 
+    transform: translateY(0); 
+    transition: transform .12s ease;
+ }
+.aliza-actions .btn:hover { 
+    transform: translateY(-3px); 
+}
+
+/* likes & comments bubble */
+.aliza-stats { 
+    display:flex; 
+    gap:10px; 
+    align-items:center; 
+    z-index:1; 
+    margin-top:8px; 
+}
+
+.aliza-like {
+  background: rgba(255,255,255,0.12);
+  padding:6px 10px; border-radius:20px; cursor:pointer;
+}
+
+.aliza-comment-list {
+  margin-top:12px;
+  background: rgba(255,255,255,0.06);
+  padding:8px;
+  border-radius:8px;
+  max-height:140px;
+  overflow:auto;
+}
+
+/* comment bubble */
+.aliza-comment {
+  background: rgba(255,255,255,0.12);
+  padding:8px 10px;
+  border-radius:12px;
+  margin-bottom:8px;
+  position:relative;
+  font-size:13px;
+}
+
+/* comment delete small */
+.aliza-comment .aliza-cdel { position:absolute; right:8px; top:6px; font-size:12px; cursor:pointer; opacity:.8; }
+
+/* dark-mode adjustments */
+.aliza-dark .aliza-post-card { box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
+.aliza-dark .aliza-drop-area { border-color: rgba(255,255,255,0.12); }
+
+/* small screens */
+@media(max-width:767px){
+  .aliza-post-card { padding:16px; min-height:140px; }
+}
